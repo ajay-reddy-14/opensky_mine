@@ -277,3 +277,43 @@ test("locally transcribed workflows stay out of provider requests and history", 
     client.close();
   }
 });
+
+test("replaying a workflow after a manual page change cannot click Next twice", async (t) => {
+  const { run, guard, actions } = setup(t);
+  const control = (name, x, id = name.toLowerCase()) => ({
+    ...button(x),
+    name,
+    target: { window: "main", control: { id } },
+  });
+  let page = 1;
+  guard.map = async () => [
+    control("Page " + page, 40),
+    control("Next", 100, "next-" + page),
+  ];
+
+  await run('save workflow advance ["expect Page 1","click Next"]');
+  assert.equal(await run("run workflow advance"), "Workflow complete");
+  assert.deepEqual(actions, [{ action: "click", x: 100, y: 40 }]);
+
+  // Simulate a manual page change: Page 1 is gone, even though Next remains.
+  page = 2;
+  await assert.rejects(run("run workflow advance"), /matching control/);
+  assert.equal(actions.length, 1);
+
+  // Even without an expect step, a stale Next target after a manual page
+  // change cannot be clicked a second time.
+  await run('save workflow double-next ["click Next","click Next"]');
+  let allowMatch = true;
+  guard.access.run = async () => allowMatch;
+  const snapshots = [
+    [control("Next", 100, "next-2")],
+    [control("Next", 100, "next-3")],
+  ];
+  guard.map = async () => {
+    const next = snapshots.shift();
+    if (!snapshots.length) allowMatch = false;
+    return next;
+  };
+  await assert.rejects(run("run workflow double-next"), /target changed/);
+  assert.equal(actions.length, 2);
+});
