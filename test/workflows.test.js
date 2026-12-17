@@ -5,6 +5,7 @@ const path = require("node:path");
 const os = require("node:os");
 const { isWorkflow, workflow } = require("../app/workflows");
 const { maxSteps } = require("../app/commands");
+const { controlMap } = require("../app/controls/map");
 const ChatCompletions = require("../app/chat-completions");
 const LocalVision = require("../app/local-vision");
 
@@ -280,18 +281,30 @@ test("locally transcribed workflows stay out of provider requests and history", 
 
 test("replaying a workflow after a manual page change cannot click Next twice", async (t) => {
   const { run, guard, actions, options } = setup(t);
-  const control = (name, x, id = name.toLowerCase()) => ({
-    ...button(x),
+  const control = (name, x, role, id = name.toLowerCase()) => ({
+    id,
+    role,
     name,
-    target: { window: "main", control: { id } },
+    x: x - 4,
+    y: 30,
+    width: 8,
+    height: 20,
   });
+  const bounds = { x: 0, y: 0, width: 1000, height: 1000 };
   let page = 1;
-  guard.map = async () => [
-    // Keep a Page 1 navigation link visible on both pages to model real pagination.
-    control("Page 1", 20),
-    control("Current page " + page, 60),
-    control("Next", 100, "next-" + page),
-  ];
+  guard.map = async () =>
+    controlMap(
+      {
+        window: "main",
+        controls: [
+          // Keep a Page 1 navigation link visible on both pages to model real pagination.
+          control("Page 1", 20, "link"),
+          control("Current page " + page, 60, "button"),
+          control("Next", 100, "button", "next-" + page),
+        ],
+      },
+      bounds,
+    );
   const baseRun = options.run;
   options.run = (steps, resolveStep) =>
     baseRun(steps, async (...args) => {
