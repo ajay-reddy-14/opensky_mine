@@ -313,6 +313,7 @@ async function transcribe(wav, request, signal, language, tr) {
       : trimmed;
   } finally {
     clearTimeout(timer);
+    signal.removeEventListener("abort", onAbort);
   }
 }
 module.exports = {
