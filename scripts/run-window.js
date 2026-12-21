@@ -14,8 +14,9 @@ const profile = mkdtempSync(join(tmpdir(), "opensky-window-test-"));
 try {
   const env = { ...process.env };
   delete env.ELECTRON_RUN_AS_NODE;
-  const flags =
-    usesX11Overlay(env, process.platform) ? ["--ozone-platform=x11"] : [];
+  const flags = usesX11Overlay(env, process.platform)
+    ? ["--ozone-platform=x11"]
+    : [];
   const args = [...flags, join(__dirname, name + ".js"), profile];
   if (name === "desktop-bench-window" && process.argv[3])
     args.push(resolve(process.argv[3]));

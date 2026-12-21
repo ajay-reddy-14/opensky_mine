@@ -25,8 +25,12 @@ if (waylandOnly && !wayland) {
   );
   return app.exit(1);
 }
-const { portalDisplay, portalSource, needsX11Relaunch, relaunchX11 } =
-  require("./gnome");
+const {
+  portalDisplay,
+  portalSource,
+  needsX11Relaunch,
+  relaunchX11,
+} = require("./gnome");
 // Electron selects its display platform before running this file. Relaunch
 // before loading providers or taking the single-instance lock so both the
 // browser and GPU process start on X11, with the original environment intact.
