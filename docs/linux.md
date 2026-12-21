@@ -147,6 +147,8 @@ If you use display scaling, check that the pointer lands where you expect. **Sto
 
 - **The AppImage prints `dlopen(): error loading libfuse.so.2`.** It couldn’t load the FUSE library. You can [verify the Linux archive](#2-install-opensky) and [run the tar.gz version](#targz-with-manual-updates) without mounting an AppImage.
 
+- **Opensky starts but no window opens on Hyprland.** Try starting it with `opensky --ozone-platform=x11` (or pass the same flag to the AppImage). Opensky normally selects X11 itself before opening windows; the flag makes that choice at launch. Keep the Chromium sandbox enabled.
+
 - **The bar or pointer is misplaced.** The bar uses XWayland for positioning. On Hyprland, Opensky reads the display size and cursor position with `hyprctl` and moves the pointer with the Lua dispatcher. See [Omarchy bindings](https://github.com/basecamp/omarchy/blob/master/config/hypr/bindings.lua) and [Hyprland dispatchers](https://wiki.hypr.land/configuring/core/dispatchers/).
 - **Typing, clicking or capture fails.** On Hyprland, `wtype` sends keystrokes, `wlrctl` handles clicks and scrolling, and `grim` captures screenshots. Screen recording uses Electron and may require desktop portal support.
 - **An app won’t open.** Check the [app mappings](../app/linux.js). For example, `open files` uses `xdg-open`, `open calculator` needs `gnome-calculator` and `open notes` needs Obsidian.

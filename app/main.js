@@ -25,6 +25,13 @@ if (waylandOnly && !wayland) {
   );
   return app.exit(1);
 }
+const { portalDisplay, portalSource, needsX11Relaunch, relaunchX11 } =
+  require("./gnome");
+// Electron selects its display platform before running this file. Relaunch
+// before loading providers or taking the single-instance lock so both the
+// browser and GPU process start on X11, with the original environment intact.
+if (needsX11Relaunch(process.env, process.argv, process.platform))
+  return relaunchX11(app);
 
 const fs = require("node:fs");
 const path = require("node:path");
@@ -136,7 +143,6 @@ const {
   reviewCount,
 } = require("./controls/review");
 const { paste } = require("./paste");
-const { portalDisplay, portalSource, relaunchX11 } = require("./gnome");
 const { createShare, WorkScreen } = require("./share");
 const { Login, LOGIN_FLAG } = require("./login");
 const {
@@ -204,14 +210,7 @@ const shortcuts = new LocalCommands();
 // actual input and capture, including native Wayland clients.
 // GNOME does the same through its desktop portal.
 const compositor = Boolean(driver.hypr || driver.gnome);
-if (compositor) app.commandLine.appendSwitch("ozone-platform", "x11");
-// Electron selects Wayland or X11 before running this file. Let the GNOME
-// relaunch pass the original environment to Opensky itself, once.
-const relaunch =
-  driver.gnome &&
-  !process.argv.includes("--stop") &&
-  !process.argv.some((arg) => arg.startsWith("--ozone-platform="));
-const providerEnv = relaunch ? {} : takeProviderEnvironment(process.env);
+const providerEnv = takeProviderEnvironment(process.env);
 const mac = process.platform === "darwin";
 const windows = process.platform === "win32";
 let bar,
@@ -3345,9 +3344,7 @@ function cleanup() {
   onDevice?.close();
   setup?.close();
 }
-if (relaunch) {
-  relaunchX11(app);
-} else if (
+if (
   !app.requestSingleInstanceLock({ waylandOnly }) ||
   process.argv.includes("--stop")
 )

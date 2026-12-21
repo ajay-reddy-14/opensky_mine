@@ -1096,7 +1096,7 @@ Opensky keeps these in its own folder.
 | Desktop | What works |
 | --- | --- |
 | X11 | Everything that Linux has |
-| Hyprland and Omarchy | One display. No numbers, and people set their own shortcuts |
+| Hyprland and Omarchy | Opensky starts its windows on X11, while native Wayland tools handle input and capture. One display. No numbers, and people set their own shortcuts |
 | GNOME with Wayland | Opensky starts its windows on X11 and uses the system portal for sharing. The AppImage starts its replacement before exiting so the app can open after the first mount goes away. GNOME asks before sharing and shows an indicator. No numbers |
 | niri and Sway | An experiment with four commands: `scroll`, `screenshot`, `open` and `label` |
 
