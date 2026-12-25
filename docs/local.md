@@ -6,9 +6,9 @@ For Linux, or to run a model of your own, use **Ollama**, [MonstarX Studio](http
 
 ## Windows on ARM
 
-The published Windows installer and ZIP are x64. On Windows on ARM, the app and its included speech and vision servers run under emulation. Native ARM64 development builds have passed speech and vision tests on a Windows 11 ARM runner, but the [Windows ARM check](../.github/workflows/windows-arm.yml) does not publish a native installer. A hang on a physical ARM PC is still being investigated in [#609](https://github.com/saadkamal/opensky/issues/609).
+Use the normal Windows installer or ZIP. The app is still x64, but starting with [0.9.13](https://github.com/saadkamal/opensky/releases/tag/v0.9.13), both downloads include native ARM64 speech and vision servers. Opensky selects them automatically on Windows on ARM and falls back to the x64 programs if an older processor cannot run them. There is no separate installer. The private AI still runs on the CPU on Windows; the first request may also take longer while the model loads.
 
-If **Keep it on this PC** hangs, turn the microphone off and type `open Notepad` exactly. This built-in command does not ask Qwen or Whisper. Then try a typed question about a disposable window, which uses the vision model. Report which of these requests hangs, your Opensky version, and the last message in the bar in [#609](https://github.com/saadkamal/opensky/issues/609). Leave out private screen contents and recordings. There is no need to replace the included server binaries.
+If **Keep it on this PC** is slow or hangs, first update to 0.9.13 or later. Turn the microphone off and type `open Notepad` exactly. This built-in command does not ask Qwen or Whisper. Then try a typed question about a disposable window, which uses the vision model. In [#609](https://github.com/saadkamal/opensky/issues/609), report your Opensky version, whether each request finished, how long it took, and the last message in the bar. Leave out private screen contents and recordings. There is no need to replace the included server binaries.
 
 ## Ollama
 

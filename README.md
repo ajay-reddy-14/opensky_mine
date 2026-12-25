@@ -37,7 +37,7 @@
 
 **The Mac and Windows downloads are signed.** Apple also notarized the Mac app and disk image.
 
-**Windows on ARM:** the published Windows installer and ZIP are x64. See [local-model troubleshooting on ARM](docs/local.md#windows-on-arm) before choosing the bundled models.
+**Windows on ARM:** use the normal Windows download. From 0.9.13, Opensky automatically chooses the included native ARM programs for speech and the private AI. See [local-model troubleshooting on ARM](docs/local.md#windows-on-arm).
 
 **Updating from 0.8.0 or earlier?** Your AI, keys and settings stay. The app looks different and setup is new, so you may want to run **Settings → More → Set up again**. Leave Smart App Control enabled on Windows.
 
